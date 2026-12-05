@@ -1,0 +1,77 @@
+@startuml
+title BiblioTech USMBA — Cas d'utilisation du profil Gestionnaire
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam actorStyle awesome
+
+actor "Gestionnaire /
+Bibliothécaire" as Gestionnaire
+
+rectangle "BiblioTech USMBA" {
+  usecase "Se connecter" as UC_Login
+  usecase "Se déconnecter" as UC_Logout
+  usecase "Consulter le tableau de bord" as UC_Dashboard
+  usecase "Consulter l'inventaire" as UC_Inventory
+  usecase "Rechercher un ouvrage" as UC_SearchBook
+  usecase "Ajouter un ouvrage" as UC_AddBook
+  usecase "Lire un ISBN / code-barres
+avec la caméra" as UC_Scan
+  usecase "Modifier la notice
+d'un ouvrage" as UC_EditBook
+  usecase "Supprimer un ouvrage" as UC_DeleteBook
+  usecase "Consulter les emprunts" as UC_Loans
+  usecase "Rechercher / filtrer
+les emprunts" as UC_FilterLoans
+  usecase "Enregistrer un emprunt
+au guichet" as UC_CreateLoan
+  usecase "Calculer la date
+de retour prévue" as UC_DueDate
+  usecase "Enregistrer le retour
+physique d'un ouvrage" as UC_Return
+  usecase "Consulter les retards
+et indicateurs" as UC_Overdue
+  usecase "Préparer et enregistrer
+une notification de rappel" as UC_Notify
+}
+
+Gestionnaire --> UC_Login
+Gestionnaire --> UC_Logout
+Gestionnaire --> UC_Dashboard
+Gestionnaire --> UC_Inventory
+Gestionnaire --> UC_SearchBook
+Gestionnaire --> UC_AddBook
+Gestionnaire --> UC_Scan
+Gestionnaire --> UC_EditBook
+Gestionnaire --> UC_DeleteBook
+Gestionnaire --> UC_Loans
+Gestionnaire --> UC_FilterLoans
+Gestionnaire --> UC_CreateLoan
+Gestionnaire --> UC_Return
+Gestionnaire --> UC_Overdue
+Gestionnaire --> UC_Notify
+
+UC_SearchBook ..> UC_Inventory : <<extend>>
+UC_Scan ..> UC_AddBook : <<extend>>
+UC_DueDate ..> UC_CreateLoan : <<include>>
+UC_FilterLoans ..> UC_Loans : <<extend>>
+UC_Overdue ..> UC_Loans : <<extend>>
+UC_Notify ..> UC_Overdue : <<extend>>
+
+note bottom of UC_CreateLoan
+Le Gestionnaire vérifie l'étudiant et l'ouvrage,
+puis enregistre le prêt après la remise physique.
+La disponibilité de l'ouvrage est mise à jour.
+end note
+
+note bottom of UC_Return
+Le retour est constaté au guichet puis enregistré
+dans l'application ; l'ouvrage redevient disponible.
+end note
+
+note right of UC_Notify
+La notification est enregistrée dans l'application
+et devient consultable dans l'espace Étudiant.
+Aucun envoi externe d'e-mail/SMS n'est démontré.
+end note
+@enduml
